@@ -80,12 +80,15 @@ func ParseRange(s string, f Flags) (Range, error) {
 				parts = append(parts, "0")
 			}
 		}
-		if j < len(parts) && len(parts)-j <= count && !strings.Contains(strings.Join(parts[:j], sep), "*") {
+		fixed := strings.Join(parts[:j], sep)
+		valid := !strings.Contains(fixed, "*")
+		if unit == 16 {
+			valid = strings.Trim(fixed, "0123456789abcdefABCDEF:") == ""
+		}
+		if j < len(parts) && len(parts)-j <= count && valid {
 			a, e := ParseAddress(strings.Join(parts, sep), f)
 			if e == nil && a.BitLen() == count*unit {
 				r, _ := Network(a, unit*(count-len(parts)+j))
-				// PHP keeps the literal start when a zone suffix includes wildcards.
-				r.start = a
 				r.kind = Pattern
 				return r, nil
 			}

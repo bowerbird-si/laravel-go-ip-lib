@@ -109,8 +109,11 @@ func spell(rs []Range) []any {
 }
 func TestBounds(t *testing.T) {
 	zoned, err := ParseRange("fe80::1%en0:*", ZoneID)
-	if err != nil || zoned.String() != "fe80::*" || zoned.Start().String() != "fe80::1" {
+	if err != nil || zoned.Kind() != Single || zoned.Start() != zoned.End() || zoned.Start().String() != "fe80::1" {
 		t.Fatal(zoned, err)
+	}
+	if _, err := ParseRange("[::1]:*", Port); err != ErrInvalid {
+		t.Fatal(err)
 	}
 	r, _ := ParseRange("::/0", 0)
 	if _, e := r.Split(128, false); e != ErrLimit {

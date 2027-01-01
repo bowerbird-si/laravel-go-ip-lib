@@ -1,6 +1,6 @@
 tagline = "Go port of mlocati/ip-lib for IP networks and Laravel allowlist validation."
 lead = "Test a peer against an allowed subnet or calculate the exact networks between two addresses."
-install = "go get github.com/bowerbird-si/laravel-go-ip-lib@v0.1.0"
+install = "go get github.com/bowerbird-si/laravel-go-ip-lib@v0.2.0"
 
 [[feature]]
 title = "Address parsing"

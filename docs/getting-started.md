@@ -3,7 +3,7 @@
 Install the package and validate an IP address with Laravel 0.7.
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-ip-lib@v0.1.0
+go get github.com/bowerbird-si/laravel-go-ip-lib@v0.2.0
 ```
 
 Parse the allowed network once. Reject configuration errors before accepting traffic.
